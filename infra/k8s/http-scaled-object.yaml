@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: awesome-ride-cff6bad59a-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-585c76-coll-9c0aca8e783b484ab2a0a5fcfa8de16b/ # e.g. /infallible-naveen-... awesome-ride-cff6bad59a/
+  scaleTargetRef:
+    name: awesome-ride-cff6bad59a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: awesome-ride-cff6bad59a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
